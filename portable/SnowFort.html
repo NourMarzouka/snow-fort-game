@@ -137,6 +137,8 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .card.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .card.drag{opacity:.35}
+#hand.frz .card{filter:saturate(.3) brightness(1.08);background:#e7f5ff}
+#hand.frz .card::before{content:'❄️';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:rgba(220,240,255,.55);border-radius:16px;z-index:2}
 #nextC{width:52px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;opacity:.9}
 #nextC .u{font-size:26px;background:rgba(255,255,255,.25);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 #ghost{position:fixed;z-index:40;pointer-events:none;font-size:44px;transform:translate(-50%,-60%);display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
@@ -607,7 +609,7 @@ function fortDist(u,f){const r=fortRect(f);const dx=Math.max(r.x0-u.x,0,u.x-r.x1
 
 function startBattle(mi){
   const m=MAPS[mi];
-  B={mi,m,t:0,en:5,spent:0,units:[],shots:[],parts:[],zones:[],storms:[],ended:false,paused:false,
+  B={mi,m,t:0,en:5,spent:0,frozenUntil:0,frozen:false,units:[],shots:[],parts:[],zones:[],storms:[],ended:false,paused:false,
     forts:[{team:0,x:200,y:596,snow:0,cd:0},{team:1,x:200,y:86,snow:0,cd:0}],
     ai:{en:3,wait:9,pick:null},
     queue:shuffle(S.cards.flatMap(k=>[k,k]).concat(S.cards)),hand:[],
@@ -615,7 +617,7 @@ function startBattle(mi){
     flakes:Array.from({length:40},()=>({x:rnd(0,FW),y:rnd(0,FH),s:rnd(6,14),v:rnd(10,28)}))};
   for(let i=0;i<4;i++)B.hand.push({kind:B.queue.shift(),syl:null});
   $('#home').classList.remove('show');$('#battle').classList.add('show');
-  fit();buildEnergy();
+  fit();buildEnergy();$('#hand').classList.remove('frz');
   const L=B.L;
   if(L.mode==='word'){newWord(false);}
   else{for(let i=0;i<4;i++)B.hand[i].syl=newLabel(i);L.target=pickTarget(-1);}
@@ -726,6 +728,7 @@ function renderTarget(){
   }
   $$('.card.hint').forEach(c=>c.classList.remove('hint'));
 }
+function freezeHand(on){B.frozen=on;$('#hand').classList.toggle('frz',on);}
 function hintCard(){const i=B.hand.findIndex(c=>!c.q&&c.syl===B.L.target);if(i>=0)$('#hand').children[i].classList.add('hint');}
 $('#hear').onclick=()=>{if(B){SFX.tap();announce();}};
 $('#wHear').onclick=()=>{if(B){SFX.tap();sayList([B.L.word.w,SYL_SAY(B.L.target)]);B.L.idle=0;}};
@@ -752,15 +755,19 @@ function toField(x,y){const r=cv.getBoundingClientRect();const fx=(x-r.left-OX)/
 
 function playCard(i,pos){
   const c=B.hand[i],el=$('#hand').children[i],L=B.L;
-  if(c.q)return;
+  if(c.q||B.t<B.frozenUntil)return;
   if(c.syl!==L.target){
+    // tapping every card does not work: a wrong card freezes all the cards for a moment, longer each time
     SFX.bad();L.mistakes++;L.wr++;
     el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
-    if(L.wr>=2)hintCard();
+    B.frozenUntil=B.t+Math.min(4,1.2+L.wr*.9);freezeHand(true);
+    if(L.wr>=3)hintCard();
     announce();return;
   }
-  // right card
-  L.correct++;L.wr=0;S.coins++;save();syncCoins(true);SFX.coin();
+  // right card: a coin only when it was found on the first try
+  const first=L.wr===0;
+  L.correct++;L.wr=0;L.slow=0;
+  if(first){S.coins++;save();syncCoins(true);SFX.coin();}else SFX.pop();
   el.classList.remove('hint');
   const cd=CARDS[c.kind];
   if(B.en>=cd.cost){deploy(c.kind,pos,0);B.en-=cd.cost;B.spent+=cd.cost;replaceCard(i);}
@@ -871,9 +878,10 @@ function step(dt){
   B.t+=dt;
   B.en=Math.min(EN_MAX,B.en+dt*REGEN);
   aiStep(dt);serveQueue();
+  if(B.frozen&&B.t>=B.frozenUntil)freezeHand(false);
   const L=B.L;
   // nobody has found the card for a while: say the syllable again, then show it
-  if(!B.ended){L.idle+=dt;if(L.idle>10&&L.target){L.wr++;announce();if(L.wr>=2)hintCard();}}
+  if(!B.ended){L.idle+=dt;if(L.idle>10&&L.target){L.slow=(L.slow||0)+1;announce();if(L.slow>=2)hintCard();}}
   for(const u of B.units){
     const d=U[u.k];u.bob+=dt*8;
     if(u.st==='slip'){u.slip+=dt;u.y+=(u.team===0?1:-1)*60*dt;continue;}
