@@ -14,6 +14,9 @@ VOICES = {
     'ar': ('humain', 'mul_abdulaziz'),
     'cheer': ('en-US-AnaNeural', '+0%', '+8Hz'),     # "Yay!" / "Hooray!" / "Wow!"
 }
+# Abdulaziz says ق like "g" (Gulf dialect), so anything with ق is said by Zariyah,
+# the voice of the other games, chosen by ear for its Fusha ق.
+QAF_VOICE = ('ar-SA-ZariyahNeural', '-4%', '+45Hz')
 HUMAIN = {}
 
 async def humain_save(text, label, out):
@@ -31,7 +34,7 @@ async def humain_save(text, label, out):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-b:a', '64k', out], check=True)
 
 async def record(item, sem, stats):
-    spec = VOICES[item['lang']]
+    spec = QAF_VOICE if item['lang'] == 'ar' and 'ق' in item['text'] else VOICES[item['lang']]
     out = os.path.join(VOICE_DIR, item['lang'], item['file'] + '.mp3')
     if os.path.exists(out) and os.path.getsize(out) > 0:
         stats['kept'] += 1

@@ -56,6 +56,7 @@ Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
 - **The bear:** it may only spend part of what the child has spent. A quick reader wins in about 1½ minutes, and a slow reader is never run over.
 - **Voices:**
   - Every sentence, syllable and word is recorded with HUMAIN Voice «mul_abdulaziz», chosen by ear.
+  - Abdulaziz says ق like "g", so anything with ق is said by Zariyah, the voice of the other games.
   - A syllable is said twice («بَا، بَا»).
   - Praise uses only أحسنت، بارع، مجتهد.
 - **Parents area:** press and hold «للأهل» on the home screen. It has the play-time setting, which is shared with the other games, and lets you erase progress.
