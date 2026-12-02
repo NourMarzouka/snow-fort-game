@@ -1,0 +1,58 @@
+# قلعة الثلج — Snow Fort
+
+لعبة لتعليم الأطفال (حوالي ٥ سنوات) قراءة المقاطع العربية ثم تركيب الكلمات. يسمع الطفل مقطعًا ويضغط البطاقة المكتوب عليها، فتخرج وحدته إلى ملعب الثلج لتغطّي قلعة «الدبّ القطبي» بالثلج. لا عنف: من تصيبه كرة ثلج يتزحلق ويعود إلى بيته. ويجمع الطفل قطعًا نقدية يبني بها قلعته الخاصة.
+
+A game for children around age 5 to read Arabic syllables and then build words. The child hears a syllable and taps the card that has it written on it. The card's unit goes onto the snow field to cover the polar bear's fort with snow. There is no violence: anyone hit by a snowball slides back home. The child also earns coins to build their own fort.
+
+🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما
+Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forgive them.
+
+## العب / Play
+
+بدون إنترنت: افتح الملف [`portable/SnowFort.html`](portable/SnowFort.html) في أي متصفح.
+Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
+
+## ما في اللعبة / What's inside
+
+- **8 fields, in teaching order.** Each one opens after the one before it is won:
+
+  | # | Field | What the child learns |
+  |---|---|---|
+  | 1 | قرية الثلج | فتحة (بَ) |
+  | 2 | الغابة البيضاء | ضمّة (بُ) |
+  | 3 | سفح الجبل | كسرة (بِ) |
+  | 4 | البحيرة المتجمّدة | the three vowels on the same letter |
+  | 5 | الجبل العالي | long vowels (با بو بي) |
+  | 6 | ليلة النجوم | sukun (مِنْ، قُلْ) |
+  | 7 | مهرجان الثلج | words of two syllables (قَ‑لَمْ) |
+  | 8 | قلعة الدبّ | words of three syllables (كَ‑تَ‑بَ) |
+
+- **Syllable cards:**
+  - In the first fields, letters that look alike are never in the hand together.
+  - From field 4, the hand often shows the same letter with different vowels, so the child has to listen to the vowel.
+- **Word fields:** the word is shown with its picture, and the child taps its syllables in order. A finished word brings a snow storm onto the bear's fort.
+- **Cards:**
+  - ⛄ snowman
+  - 🧒 thrower
+  - 🛷 sled
+  - 🧊 ice pond
+  - 🎈 balloon kids
+  - 🌨️ snow storm
+  - 🎁 snow box
+
+  A new card comes in a chest after each of the first five fields.
+- **Snow energy:** cards cost snow energy. A right card that cannot be paid for yet waits (⏳) and goes out by itself.
+- **The bear:** it may only spend part of what the child has spent. A quick reader wins in about 1½ minutes, and a slow reader is never run over.
+- **Voices:**
+  - Every sentence, syllable and word is recorded.
+  - A syllable is said twice («بَ، بَ»), because said once on its own the voice swallows some of them.
+  - Praise uses only أحسنت، بارع، مجتهد.
+- **Parents area:** press and hold «للأهل» on the home screen. It has the play-time setting, which is shared with the other games, and lets you erase progress.
+
+## للمطوّرين / For developers
+
+- `index.html` is the whole game. The syllables, words, fields, cards and sentences are between `/*VOICE-DATA-START*/` and `/*VOICE-DATA-END*/`.
+- To record new sentences:
+  1. `node tools/list_phrases.js`
+  2. `python tools/make_voices.py`
+- `node tools/build_single.js` builds the offline file. It needs ffmpeg.
