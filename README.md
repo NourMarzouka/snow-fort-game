@@ -9,6 +9,9 @@ Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forg
 
 ## العب / Play
 
+▶️ **العب مباشرة في المتصفح / Play in the browser:** https://nourmarzouka.github.io/snow-fort-game/
+🎮 **كل الألعاب / All the games:** https://nourmarzouka.github.io/kids-learning-games/
+
 بدون إنترنت: افتح الملف [`portable/SnowFort.html`](portable/SnowFort.html) في أي متصفح.
 Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
 
