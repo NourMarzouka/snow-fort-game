@@ -223,7 +223,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
   <button class="icob close" data-close="parents">✖</button>
   <div class="ptitle" style="text-align:center">👪 للأهل</div>
   <div class="psec"><div class="phead">📚 ماذا يتعلّم الطفل؟</div>
-  <p class="pnote">يسمع الطفل مقطعًا ويضغط البطاقة المكتوب عليها، فتخرج وحدته إلى ملعب الثلج. الملاعب بالترتيب: الفتحة، ثم الضمّة، ثم الكسرة، ثم التمييز بين الحركات، ثم المدّ، ثم السكون، ثم تركيب كلمات من مقطعين، ثم من ثلاثة مقاطع. لا يُفتح ملعب إلا بعد الفوز في الذي قبله.</p></div>
+  <p class="pnote">يسمع الطفل مقطعًا ويضغط البطاقة المكتوب عليها، فتخرج وحدته إلى ملعب الثلج. الملاعب بالترتيب: المدّ بالألف، ثم بالواو، ثم بالياء، ثم المدود معًا، ثم السكون، ثم كلمات من مقطعين، ثم من ثلاثة مقاطع، ثم كل الكلمات. في ملاعب الكلمات يسمع الطفل الكلمة ويركّبها من مقاطعها بالترتيب، وهكذا يتعلّم الحركات القصيرة داخل الكلمة. لا يُفتح ملعب إلا بعد الفوز في الذي قبله.</p></div>
   <div class="psec" id="resetSec"><div class="phead">🗑️ مسح التقدّم</div><p class="pnote">يمسح الملاعب المفتوحة والبطاقات والقلعة والقطع النقدية.</p>
   <button class="holdb danger" id="resetBtn"><span class="fill"></span><span>اضغط مطوّلًا للمسح</span></button></div>
 </div></div>
@@ -254,24 +254,28 @@ const WORDS3=[
  {w:'جَلَسَ',p:['جَ','لَ','سَ'],e:'🪑'},{w:'شَرِبَ',p:['شَ','رِ','بَ'],e:'🥤'},{w:'أَكَلَ',p:['أَ','كَ','لَ'],e:'🍽️'},
  {w:'رَسَمَ',p:['رَ','سَ','مَ'],e:'🎨'},{w:'فَتَحَ',p:['فَ','تَ','حَ'],e:'🚪'},{w:'سَمِعَ',p:['سَ','مِ','عَ'],e:'👂'},
  {w:'بُرْتُقَالْ',p:['بُرْ','تُ','قَالْ'],e:'🍊'}];
-/* a syllable is said twice ("بَ، بَ"): said once on its own, the voice swallows some of them */
+/* A syllable is said twice ("بَا، بَا").
+   A one-letter syllable (بَ) is never said on its own: no voice we tried says it clearly.
+   So the child starts with two-letter syllables (long vowels, then sukun), and short vowels are learned inside words:
+   the child hears the whole word and builds it from its syllables. */
 const SYL_SAY=s=>s+'، '+s;
 const MAPS=[
- {n:'قرية الثلج',e:'🏘️',tp:'الفتحة',intro:'هُنَا نَتَعَلَّمُ الْفَتْحَةَ.',kind:'short',v:[0],ai:.62,bg:'#eef7ff',dec:['🏠','🌲','🏠','🌲']},
- {n:'الغابة البيضاء',e:'🌲',tp:'الضمّة',intro:'هُنَا نَتَعَلَّمُ الضَّمَّةَ.',kind:'short',v:[1],ai:.66,bg:'#ecf6f0',dec:['🌲','🌲','🌳','🌲']},
- {n:'سفح الجبل',e:'⛰️',tp:'الكسرة',intro:'هُنَا نَتَعَلَّمُ الْكَسْرَةَ.',kind:'short',v:[2],ai:.7,bg:'#f2f2f8',dec:['⛰️','🌲','⛰️','🌲']},
- {n:'البحيرة المتجمّدة',e:'🧊',tp:'الحركات الثلاث',intro:'هُنَا نُمَيِّزُ بَيْنَ الْحَرَكَاتِ الثَّلَاثِ.',kind:'short',v:[0,1,2],ai:.72,bg:'#e4f3ff',dec:['🧊','🐟','🧊','🌲']},
- {n:'الجبل العالي',e:'🏔️',tp:'المدّ',intro:'هُنَا نَتَعَلَّمُ الْمَدَّ.',kind:'mad',v:[0,1,2],ai:.75,bg:'#f0f4fa',dec:['🏔️','🌲','🏔️','🌲']},
- {n:'ليلة النجوم',e:'🌌',tp:'السكون',intro:'هُنَا نَتَعَلَّمُ السُّكُونَ.',kind:'closed',ai:.78,bg:'#dfe6f7',dec:['✨','🌲','⭐','🌲'],night:true},
- {n:'مهرجان الثلج',e:'🎪',tp:'كلمات من مقطعين',intro:'هُنَا نُرَكِّبُ كَلِمَاتٍ مِنْ مَقْطَعَيْنِ.',kind:'w2',ai:.66,bg:'#fff4f8',dec:['🎪','🎈','🎠','🎈']},
- {n:'قلعة الدبّ',e:'🏰',tp:'كلمات من ثلاثة مقاطع',intro:'هُنَا نُرَكِّبُ كَلِمَاتٍ مِنْ ثَلَاثَةِ مَقَاطِعَ.',kind:'w3',ai:.7,bg:'#eef2ff',dec:['🏰','🌲','🚩','🌲']}];
+ {n:'قرية الثلج',e:'🏘️',tp:'المدّ بالألف (بَا)',intro:'هُنَا نَقْرَأُ الْمَدَّ بِالْأَلِفِ.',kind:'mad',v:[0],ai:.62,bg:'#eef7ff',dec:['🏠','🌲','🏠','🌲']},
+ {n:'الغابة البيضاء',e:'🌲',tp:'المدّ بالواو (بُو)',intro:'هُنَا نَقْرَأُ الْمَدَّ بِالْوَاوِ.',kind:'mad',v:[1],ai:.66,bg:'#ecf6f0',dec:['🌲','🌲','🌳','🌲']},
+ {n:'سفح الجبل',e:'⛰️',tp:'المدّ بالياء (بِي)',intro:'هُنَا نَقْرَأُ الْمَدَّ بِالْيَاءِ.',kind:'mad',v:[2],ai:.7,bg:'#f2f2f8',dec:['⛰️','🌲','⛰️','🌲']},
+ {n:'البحيرة المتجمّدة',e:'🧊',tp:'المدود الثلاثة',intro:'هُنَا نُمَيِّزُ بَيْنَ الْمُدُودِ الثَّلَاثَةِ.',kind:'mad',v:[0,1,2],ai:.72,bg:'#e4f3ff',dec:['🧊','🐟','🧊','🌲']},
+ {n:'الجبل العالي',e:'🏔️',tp:'السكون (مِنْ)',intro:'هُنَا نَقْرَأُ السُّكُونَ.',kind:'closed',ai:.75,bg:'#f0f4fa',dec:['🏔️','🌲','🏔️','🌲']},
+ {n:'ليلة النجوم',e:'🌌',tp:'كلمات من مقطعين',intro:'هُنَا نُرَكِّبُ كَلِمَاتٍ مِنْ مَقْطَعَيْنِ.',kind:'w2',ai:.62,bg:'#dfe6f7',dec:['✨','🌲','⭐','🌲'],night:true},
+ {n:'مهرجان الثلج',e:'🎪',tp:'كلمات من ثلاثة مقاطع',intro:'هُنَا نُرَكِّبُ كَلِمَاتٍ مِنْ ثَلَاثَةِ مَقَاطِعَ.',kind:'w3',ai:.66,bg:'#fff4f8',dec:['🎪','🎈','🎠','🎈']},
+ {n:'قلعة الدبّ',e:'🏰',tp:'كل الكلمات',intro:'هُنَا كُلُّ الْكَلِمَاتِ!',kind:'wall',ai:.7,bg:'#eef2ff',dec:['🏰','🌲','🚩','🌲']}];
+const wordsOf=m=>m.kind==='w2'?WORDS2:m.kind==='w3'?WORDS3:WORDS2.concat(WORDS3);
 /* every syllable a map can use */
 function mapSyls(m){
   if(m.kind==='short'){const o=[];for(const L of LETTERS)for(const i of m.v)o.push(shortSyl(L,i));return o;}
   if(m.kind==='mad'){const o=[];for(const L of LETTERS)for(const i of m.v)if(madOk(L,i))o.push(madSyl(L,i));return o;}
   if(m.kind==='closed')return CLOSED.slice();
-  const W=m.kind==='w2'?WORDS2:WORDS3,o=new Set();
-  for(const w of W)w.p.forEach(p=>o.add(p));
+  const o=new Set();
+  for(const w of wordsOf(m))w.p.forEach(p=>o.add(p));
   return [...o];
 }
 const CARDS={
@@ -584,7 +588,7 @@ function startBattle(mi){
     forts:[{team:0,x:200,y:596,snow:0,cd:0},{team:1,x:200,y:86,snow:0,cd:0}],
     ai:{en:3,wait:9,pick:null},
     queue:shuffle(S.cards.flatMap(k=>[k,k]).concat(S.cards)),hand:[],
-    L:{mode:m.kind[0]==='w'?'word':'syl',set:mapSyls(m),target:null,recent:[],wr:0,idle:0,correct:0,mistakes:0,word:null,wpos:0,words:shuffle((m.kind==='w2'?WORDS2:WORDS3).slice()),wi:0},
+    L:{mode:m.kind[0]==='w'?'word':'syl',set:mapSyls(m),target:null,recent:[],wr:0,idle:0,correct:0,mistakes:0,word:null,wpos:0,words:shuffle(wordsOf(m).slice()),wi:0},
     flakes:Array.from({length:40},()=>({x:rnd(0,FW),y:rnd(0,FH),s:rnd(6,14),v:rnd(10,28)}))};
   for(let i=0;i<4;i++)B.hand.push({kind:B.queue.shift(),syl:null});
   $('#home').classList.remove('show');$('#battle').classList.add('show');
@@ -609,10 +613,12 @@ function newLabel(i){
   const L=B.L,m=B.m,taken=handSyls(i),pool=L.set.filter(s=>!taken.includes(s));
   if(!pool.length)return pick(L.set);
   if(L.mode==='word'){
-    // the syllables of other words of this map, so the child has to read, not guess
+    // most often the asked syllable with another vowel (قَ / قُ / قِ), so the child listens for the vowel in the word
+    const vars=vowelVariants(L.target).filter(s=>!taken.includes(s)&&s!==L.target);
+    if(vars.length&&Math.random()<.65)return pick(vars);
     return pick(pool);
   }
-  if(m.kind==='short'&&m.v.length===1||m.kind==='closed'){
+  if((m.kind==='mad'||m.kind==='short')&&m.v.length===1||m.kind==='closed'){
     // letters that look alike never sit together in the first maps
     const groups=taken.map(groupOf);
     const ok=pool.filter(s=>!groups.includes(groupOf(s))&&!L.recent.slice(-3).includes(s));
@@ -627,6 +633,16 @@ function newLabel(i){
   const groups=taken.map(groupOf);
   const ok=pool.filter(s=>!groups.includes(groupOf(s)));
   return pick(ok.length?ok:pool);
+}
+// the same syllable with each short vowel: قَ → قُ قِ, لَمْ → لُمْ لِمْ
+function vowelVariants(s){
+  if(!s||s.length<2||!HAR.includes(s[1]))return [];
+  const L=s[0]==='إ'?'أ':s[0];
+  // a long vowel: بَا → بُو بِي
+  if(s.length===3&&MADV.includes(s.slice(1)))return [0,1,2].filter(i=>madOk(L,i)).map(i=>madSyl(L,i));
+  // a short vowel, alone (قَ) or closed by sukun (لَمْ)
+  if(s.length===2||(s.length===4&&s[3]==='ْ'))return HAR.map((h,i)=>shortSyl(L,i)+s.slice(2));
+  return [];
 }
 function pickTarget(prevIdx){
   const L=B.L;
@@ -663,7 +679,8 @@ function ensureTarget(){
 }
 function announceList(){
   const L=B.L;if(!L.target)return [];
-  if(L.mode==='word'&&L.wpos===0)return [L.word.w,SYL_SAY(L.target)];
+  // in word maps only the whole word is said: the child finds its next syllable by listening to the word
+  if(L.mode==='word')return [L.word.w];
   return [SYL_SAY(L.target)];
 }
 function announce(extra=[]){
@@ -695,14 +712,16 @@ function renderTarget(){
   $('#hearLbl').style.display=!word&&!S.sound?'none':'inline';
   if(word){
     $('#wPic').textContent=L.word.e;
-    $('#wParts').innerHTML=L.word.p.map((p,i)=>`<span class="ws ${i<L.wpos?'done':i===L.wpos?'cur':''}">${p}</span>`).join('');
+    // the next syllable stays hidden (؟) until the child needs help
+    const reveal=L.wr>=2||(L.slow||0)>=2||!S.sound;
+    $('#wParts').innerHTML=L.word.p.map((p,i)=>`<span class="ws ${i<L.wpos?'done':i===L.wpos?'cur':''}">${i<L.wpos||(i===L.wpos&&reveal)?p:i===L.wpos?'؟':'…'}</span>`).join('');
   }
   $$('.card.hint').forEach(c=>c.classList.remove('hint'));
 }
 function freezeHand(on){B.frozen=on;$('#hand').classList.toggle('frz',on);}
 function hintCard(){const i=B.hand.findIndex(c=>!c.q&&c.syl===B.L.target);if(i>=0)$('#hand').children[i].classList.add('hint');}
 $('#hear').onclick=()=>{if(B){SFX.tap();announce();}};
-$('#wHear').onclick=()=>{if(B){SFX.tap();sayList([B.L.word.w,SYL_SAY(B.L.target)]);B.L.idle=0;}};
+$('#wHear').onclick=()=>{if(B){SFX.tap();sayList([B.L.word.w]);B.L.idle=0;}};
 
 let dragI=-1;
 function bindCard(el,i){
@@ -732,6 +751,7 @@ function playCard(i,pos){
     SFX.bad();L.mistakes++;L.wr++;
     el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
     B.frozenUntil=B.t+Math.min(4,1.2+L.wr*.9);freezeHand(true);
+    if(L.wr>=2)renderTarget();
     if(L.wr>=3)hintCard();
     announce();return;
   }
@@ -852,7 +872,7 @@ function step(dt){
   if(B.frozen&&B.t>=B.frozenUntil)freezeHand(false);
   const L=B.L;
   // nobody has found the card for a while: say the syllable again, then show it
-  if(!B.ended){L.idle+=dt;if(L.idle>10&&L.target){L.slow=(L.slow||0)+1;announce();if(L.slow>=2)hintCard();}}
+  if(!B.ended){L.idle+=dt;if(L.idle>10&&L.target){L.slow=(L.slow||0)+1;announce();if(L.slow>=2){renderTarget();hintCard();}}}
   for(const u of B.units){
     const d=U[u.k];u.bob+=dt*8;
     if(u.st==='slip'){u.slip+=dt;u.y+=(u.team===0?1:-1)*60*dt;continue;}

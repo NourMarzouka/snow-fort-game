@@ -18,19 +18,27 @@ Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
 
   | # | Field | What the child learns |
   |---|---|---|
-  | 1 | قرية الثلج | فتحة (بَ) |
-  | 2 | الغابة البيضاء | ضمّة (بُ) |
-  | 3 | سفح الجبل | كسرة (بِ) |
-  | 4 | البحيرة المتجمّدة | the three vowels on the same letter |
-  | 5 | الجبل العالي | long vowels (با بو بي) |
-  | 6 | ليلة النجوم | sukun (مِنْ، قُلْ) |
-  | 7 | مهرجان الثلج | words of two syllables (قَ‑لَمْ) |
-  | 8 | قلعة الدبّ | words of three syllables (كَ‑تَ‑بَ) |
+  | 1 | قرية الثلج | long vowel with alif (بَا) |
+  | 2 | الغابة البيضاء | long vowel with waw (بُو) |
+  | 3 | سفح الجبل | long vowel with ya (بِي) |
+  | 4 | البحيرة المتجمّدة | the three long vowels on the same letter |
+  | 5 | الجبل العالي | sukun (مِنْ، قُلْ) |
+  | 6 | ليلة النجوم | words of two syllables (قَ‑لَمْ) |
+  | 7 | مهرجان الثلج | words of three syllables (كَ‑تَ‑بَ) |
+  | 8 | قلعة الدبّ | all the words |
 
+- **No one-letter syllable is ever said on its own.** We tried every voice we had, and none says «بَ» alone clearly. So the game starts with two-letter syllables, and the short vowels are learned inside words.
 - **Syllable cards:**
   - In the first fields, letters that look alike are never in the hand together.
-  - From field 4, the hand often shows the same letter with different vowels, so the child has to listen to the vowel.
-- **Word fields:** the word is shown with its picture, and the child taps its syllables in order. A finished word brings a snow storm onto the bear's fort.
+  - From field 4, the hand often shows the same letter with different long vowels, so the child has to listen to the vowel.
+- **Word fields:**
+  - The child sees the picture and hears the whole word.
+  - The next syllable is hidden (؟), and the child finds it among cards with the same letter and other vowels (قَ / قُ / قِ).
+  - After two wrong tries, the syllable is shown.
+  - A finished word brings a snow storm onto the bear's fort.
+- **No guessing:**
+  - A wrong card freezes all the cards for a moment, a little longer after each wrong try in a row.
+  - A coin is earned only when the right card is found on the first try.
 - **Cards:**
   - ⛄ snowman
   - 🧒 thrower
@@ -44,8 +52,8 @@ Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
 - **Snow energy:** cards cost snow energy. A right card that cannot be paid for yet waits (⏳) and goes out by itself.
 - **The bear:** it may only spend part of what the child has spent. A quick reader wins in about 1½ minutes, and a slow reader is never run over.
 - **Voices:**
-  - Every sentence, syllable and word is recorded.
-  - A syllable is said twice («بَ، بَ»), because said once on its own the voice swallows some of them.
+  - Every sentence, syllable and word is recorded with HUMAIN Voice «mul_abdulaziz», chosen by ear.
+  - A syllable is said twice («بَا، بَا»).
   - Praise uses only أحسنت، بارع، مجتهد.
 - **Parents area:** press and hold «للأهل» on the home screen. It has the play-time setting, which is shared with the other games, and lets you erase progress.
 
@@ -54,5 +62,5 @@ Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
 - `index.html` is the whole game. The syllables, words, fields, cards and sentences are between `/*VOICE-DATA-START*/` and `/*VOICE-DATA-END*/`.
 - To record new sentences:
   1. `node tools/list_phrases.js`
-  2. `python tools/make_voices.py`
+  2. `python tools/make_voices.py` (it needs `HUMAIN_VOICE_API_KEY`)
 - `node tools/build_single.js` builds the offline file. It needs ffmpeg.

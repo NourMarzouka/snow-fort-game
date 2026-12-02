@@ -1,21 +1,37 @@
-"""Records every phrase in voice/phrases.json with Microsoft neural voices (edge-tts)
-and writes voice/<lang>/<file>.mp3 plus voice/manifest.js for the game.
-Usage:  python tools/make_voices.py      (pip install edge-tts first; needs internet)
+"""Records every phrase in voice/phrases.json and writes voice/<lang>/<file>.mp3 plus voice/manifest.js.
+Usage:  HUMAIN_VOICE_API_KEY=... python tools/make_voices.py
+        (pip install edge-tts humain-voice==0.20.1; needs internet and ffmpeg)
 Existing clips are kept, so re-running only records new sentences.
-All voices are children's voices."""
-import asyncio, json, os, sys
+The Arabic voice is HUMAIN Voice "mul_abdulaziz", chosen by ear as the clearest for syllables and words.
+English cheers stay a child's voice (edge-tts)."""
+import asyncio, json, os, subprocess, sys, tempfile, wave
 import edge_tts
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 VOICE_DIR = os.path.join(ROOT, 'voice')
-# lang -> (voice, rate, pitch)
+# lang -> ('humain', voice label) or (edge voice, rate, pitch)
 VOICES = {
-    'ar': ('ar-SA-ZariyahNeural', '-4%', '+45Hz'),   # no Arabic child voice exists, so Zariyah is raised to a child's pitch
+    'ar': ('humain', 'mul_abdulaziz'),
     'cheer': ('en-US-AnaNeural', '+0%', '+8Hz'),     # "Yay!" / "Hooray!" / "Wow!"
 }
+HUMAIN = {}
+
+async def humain_save(text, label, out):
+    from humain_voice import tts
+    async with HUMAIN.setdefault('lock', asyncio.Lock()):
+      if 'client' not in HUMAIN:
+        c = tts.TTSClient(); await c.__aenter__()
+        voices = await c.list_voices(timeout_seconds=10.0)
+        HUMAIN.update(client=c, model=tts.TtsModel.Nebula, sr=tts.get_sample_rate(tts.TtsModel.Nebula),
+                      ids={v.get('label'): v['id'] for v in voices})
+    pcm = await HUMAIN['client'].synthesize(text, voice_id=HUMAIN['ids'][label], model=HUMAIN['model'], timeout_seconds=30.0)
+    with tempfile.TemporaryDirectory() as d:
+        w = os.path.join(d, 'a.wav')
+        with wave.open(w, 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(HUMAIN['sr']); f.writeframes(pcm)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w, '-b:a', '64k', out], check=True)
 
 async def record(item, sem, stats):
-    voice, rate, pitch = VOICES[item['lang']]
+    spec = VOICES[item['lang']]
     out = os.path.join(VOICE_DIR, item['lang'], item['file'] + '.mp3')
     if os.path.exists(out) and os.path.getsize(out) > 0:
         stats['kept'] += 1
@@ -23,7 +39,10 @@ async def record(item, sem, stats):
     async with sem:
         for attempt in range(4):
             try:
-                await edge_tts.Communicate(item['text'], voice, rate=rate, pitch=pitch).save(out)
+                if spec[0] == 'humain':
+                    await humain_save(item['text'], spec[1], out)
+                else:
+                    await edge_tts.Communicate(item['text'], spec[0], rate=spec[1], pitch=spec[2]).save(out)
                 stats['new'] += 1
                 return
             except Exception as e:  # network hiccup: wait and retry
@@ -37,6 +56,7 @@ async def main():
         os.makedirs(os.path.join(VOICE_DIR, lang), exist_ok=True)
     sem, stats = asyncio.Semaphore(6), {'new': 0, 'kept': 0, 'failed': []}
     await asyncio.gather(*(record(i, sem, stats) for i in items))
+    if 'client' in HUMAIN: await HUMAIN['client'].__aexit__(None, None, None)
     manifest = {lang: sorted({i['file'] for i in items if i['lang'] == lang
                               and os.path.exists(os.path.join(VOICE_DIR, lang, i['file'] + '.mp3'))}) for lang in VOICES}
     with open(os.path.join(VOICE_DIR, 'manifest.js'), 'w', encoding='utf-8') as f:

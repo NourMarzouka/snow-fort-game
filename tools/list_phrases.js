@@ -19,7 +19,8 @@ T.praise.forEach(p => set.add(p));
 for (const k in T) if (typeof T[k] === 'string') set.add(T[k]);
 for (const k in D.CARDS) set.add(T.newCard(D.CARDS[k].name));
 for (const p of D.PARTS) set.add(p.msg);
-for (const m of D.MAPS) { set.add(m.intro); for (const s of D.mapSyls(m)) set.add(D.SYL_SAY(s)); }
+// syllables are said only in the syllable fields; word fields say whole words
+for (const m of D.MAPS) { set.add(m.intro); if (m.kind[0] !== 'w') for (const s of D.mapSyls(m)) set.add(D.SYL_SAY(s)); }
 for (const w of [...D.WORDS2, ...D.WORDS3]) {
   if (w.p.join('') !== w.w) throw new Error('word parts do not make the word: ' + w.w);
   set.add(w.w);
