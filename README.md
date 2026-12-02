@@ -61,6 +61,12 @@ Offline: open [`portable/SnowFort.html`](portable/SnowFort.html) in any browser.
   - Praise uses only أحسنت، بارع، مجتهد.
 - **Parents area:** press and hold «للأهل» on the home screen. It has the play-time setting, which is shared with the other games, and lets you erase progress.
 
+## ⚠️ تنبيه وإخلاء مسؤولية / Disclaimer
+
+صُمّمت هذه اللعبة بعناية، لكنها قد تحتوي على أخطاء في النطق أو الكتابة أو المحتوى، فالأصوات مولّدة بالحاسوب. إن وجدتم خطأً فأخبرونا لنصلحه عبر [GitHub Issues](https://github.com/NourMarzouka/snow-fort-game/issues). تُقدَّم اللعبة كما هي، دون أي ضمان، والمصمّم غير مسؤول عن طريقة استخدامها ولا عن أي عواقب أو أضرار تنتج عن استخدامها. يُستحسن أن يلعب الأطفال تحت إشراف الأهل، وألّا تكون اللعبة بديلًا عن المعلّم.
+
+This game was made with care, but it may contain mistakes in pronunciation, spelling or content; the voices are computer-generated. If you find a mistake, please tell us through [GitHub Issues](https://github.com/NourMarzouka/snow-fort-game/issues) so we can fix it. The game is provided as is, without any warranty, and the designer is not responsible for how it is used or for any consequences or harm resulting from its use. Children should play under parental supervision, and the game is not a replacement for a teacher.
+
 ## للمطوّرين / For developers
 
 - `index.html` is the whole game. The syllables, words, fields, cards and sentences are between `/*VOICE-DATA-START*/` and `/*VOICE-DATA-END*/`.

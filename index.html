@@ -41,6 +41,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 #home .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;z-index:2}
 .credit{font-size:clamp(13px,3.4vw,16px);font-weight:800;color:#2b4f7d;text-align:center;line-height:1.5;padding:4px 10px 10px;z-index:2}
 .credit a{color:#2b4f7d;font-size:13px;direction:ltr;display:inline-block}
+.discl{font-size:13px;font-weight:800;color:#2b4f7d;text-decoration:underline;padding:4px 2px}
 .flake{position:absolute;top:-20px;color:#fff;pointer-events:none;animation:fall linear infinite;opacity:.9;z-index:0}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .fw{animation:fw 2.4s ease-out infinite;transform-origin:center;opacity:0}
@@ -165,7 +166,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
     <button class="big g" id="playBtn">▶ العب</button>
     <button class="big o" id="shopBtn">🏰 ابنِ قلعتك</button>
   </div>
-  <div class="credit">🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما<br><a href="https://github.com/NourMarzouka/snow-fort-game" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="credit">🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما<br><button class="discl" id="discBtn">⚠️ تنبيه وإخلاء مسؤولية</button> · <a href="https://github.com/NourMarzouka/snow-fort-game" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
 
 <!-- ================= BATTLE ================= -->
@@ -224,8 +225,16 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
   <div class="ptitle" style="text-align:center">👪 للأهل</div>
   <div class="psec"><div class="phead">📚 ماذا يتعلّم الطفل؟</div>
   <p class="pnote">يسمع الطفل مقطعًا ويضغط البطاقة المكتوب عليها، فتخرج وحدته إلى ملعب الثلج. الملاعب بالترتيب: المدّ بالألف، ثم بالواو، ثم بالياء، ثم المدود معًا، ثم السكون، ثم كلمات من مقطعين، ثم من ثلاثة مقاطع، ثم كل الكلمات. في ملاعب الكلمات يسمع الطفل الكلمة ويركّبها من مقاطعها بالترتيب، وهكذا يتعلّم الحركات القصيرة داخل الكلمة. لا يُفتح ملعب إلا بعد الفوز في الذي قبله.</p></div>
+  <div class="psec"><div class="phead">⚠️ تنبيه وإخلاء مسؤولية</div><p class="pnote">صُمّمت هذه اللعبة بعناية، لكنها قد تحتوي على أخطاء في النطق أو الكتابة أو المحتوى، فالأصوات مولّدة بالحاسوب. إن وجدتم خطأً فأخبرونا لنصلحه. تُقدَّم اللعبة كما هي، دون أي ضمان، والمصمّم غير مسؤول عن طريقة استخدامها ولا عن أي عواقب أو أضرار تنتج عن استخدامها. يُستحسن أن يلعب الأطفال تحت إشراف الأهل، وألّا تكون اللعبة بديلًا عن المعلّم.</p><p class="pnote" dir="ltr" style="text-align:left">This game was made with care, but it may contain mistakes in pronunciation, spelling or content; the voices are computer-generated. If you find a mistake, please tell us so we can fix it. The game is provided as is, without any warranty, and the designer is not responsible for how it is used or for any consequences or harm resulting from its use. Children should play under parental supervision, and the game is not a replacement for a teacher.</p><p class="pnote">للإبلاغ عن خطأ: <a href="https://github.com/NourMarzouka/snow-fort-game/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p></div>
   <div class="psec" id="resetSec"><div class="phead">🗑️ مسح التقدّم</div><p class="pnote">يمسح الملاعب المفتوحة والبطاقات والقلعة والقطع النقدية.</p>
   <button class="holdb danger" id="resetBtn"><span class="fill"></span><span>اضغط مطوّلًا للمسح</span></button></div>
+</div></div>
+
+<div id="disc" class="ov"><div class="panel" style="position:relative;text-align:start">
+  <button class="icob close" data-close="disc">✖</button>
+  <div class="ptitle" style="text-align:center">⚠️ تنبيه وإخلاء مسؤولية</div>
+  <p class="pnote">صُمّمت هذه اللعبة بعناية، لكنها قد تحتوي على أخطاء في النطق أو الكتابة أو المحتوى، فالأصوات مولّدة بالحاسوب. إن وجدتم خطأً فأخبرونا لنصلحه. تُقدَّم اللعبة كما هي، دون أي ضمان، والمصمّم غير مسؤول عن طريقة استخدامها ولا عن أي عواقب أو أضرار تنتج عن استخدامها. يُستحسن أن يلعب الأطفال تحت إشراف الأهل، وألّا تكون اللعبة بديلًا عن المعلّم.</p><br><p class="pnote" dir="ltr" style="text-align:left">This game was made with care, but it may contain mistakes in pronunciation, spelling or content; the voices are computer-generated. If you find a mistake, please tell us so we can fix it. The game is provided as is, without any warranty, and the designer is not responsible for how it is used or for any consequences or harm resulting from its use. Children should play under parental supervision, and the game is not a replacement for a teacher.</p><br>
+  <p class="pnote">للإبلاغ عن خطأ / Report a mistake: <a href="https://github.com/NourMarzouka/snow-fort-game/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
 </div></div>
 
 <div id="toast"></div>
@@ -525,6 +534,7 @@ function openShop(talk=true){
   show('#shop');if(talk)say(TX.shopOpen);
 }
 $('#shopBtn').onclick=()=>{SFX.tap();openShop();};
+$('#discBtn').onclick=()=>{SFX.tap();show('#disc');};
 
 /* ---------- parents ---------- */
 function holdButton(el,ms,done){
